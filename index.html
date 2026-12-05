@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Blog universitario de Emanuel Ruben Huamani Ruiz. Informe del taller de revisión de código del curso Desarrollo Adaptativo de Software (UNI).">
-  <title>Desarrollo Adaptativo de Software | Emanuel Huamani</title>
+  <meta name="description" content="Informe completo del taller de revisión de código con apoyo de IA, con ejemplos en JavaScript. Desarrollo Adaptativo de Software, UNI.">
+  <title>Revisión de código con apoyo de IA | Emanuel Huamani</title>
   <link rel="icon" href="./assets/escudo-uni.png" type="image/png">
   <link rel="stylesheet" href="./estilos.css">
 </head>
@@ -16,77 +16,172 @@
         <img src="./assets/escudo-uni.png" alt="" width="36" height="45">
         <span>Universidad Nacional<br>de Ingeniería</span>
       </a>
-      <nav aria-label="Navegación principal">
-        <a href="#resumen">Resumen</a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#indice">Índice</a>
         <a href="#descargas">Descargas</a>
       </nav>
     </div>
   </header>
 
   <main id="contenido">
-    <section class="hero" aria-labelledby="titulo">
+    <header class="hero">
       <div class="shell hero-inner">
         <div>
-          <p class="eyebrow">Blog universitario</p>
-          <h1 id="titulo">Desarrollo Adaptativo<br class="desktop-break"> de Software</h1>
-          <p class="hero-description">Taller de revisión de código con apoyo de inteligencia artificial.</p>
+          <p class="eyebrow">Desarrollo Adaptativo de Software</p>
+          <h1>Revisión de código<br class="desktop-break"> con apoyo de IA</h1>
+          <p class="hero-description">Informe del taller sobre detección de código generado por IA, revisión asistida por Codex y análisis estático.</p>
+          <div id="descargas" class="downloads" role="group" aria-label="Descargas">
+            <a class="download download-primary" href="./documentos/informe-revision-de-codigo.pdf" download>
+              <span aria-hidden="true">↓</span> Informe en PDF
+            </a>
+            <a class="download" href="./documentos/taller-original.pdf" download>
+              <span aria-hidden="true">↓</span> Trabajo original en PDF
+            </a>
+          </div>
         </div>
         <dl class="author">
           <div>
             <dt>Estudiante</dt>
             <dd class="author-name">Emanuel Ruben Huamani Ruiz</dd>
+            <dd class="student-code">Código UNI <strong>20181195H</strong></dd>
           </div>
           <div>
-            <dt>Código UNI</dt>
-            <dd class="student-code">20181195H</dd>
+            <dt>Profesor</dt>
+            <dd>Carlos Alberto Janjachi Toribio</dd>
+          </div>
+          <div>
+            <dt>Fecha</dt>
+            <dd>Lima, <time datetime="2026-11-29">29 de noviembre de 2026</time></dd>
           </div>
         </dl>
       </div>
-    </section>
+    </header>
 
     <div class="shell content-grid">
-      <article id="resumen" aria-labelledby="titulo-resumen">
-        <h2 id="titulo-resumen">Resumen del informe</h2>
-        <p class="intro">El taller explora cómo interpretar indicios de código generado por IA y cómo identificar errores y malas prácticas mediante una revisión documentada.</p>
+      <nav id="indice" aria-label="Índice del informe" class="report-index">
+        <details open>
+          <summary>Índice del informe</summary>
+          <ul>
+            <li><a href="#marco-teorico">1. Marco teórico</a></li>
+            <li><a href="#desarrollo">2. Desarrollo del taller</a></li>
+            <li><a href="#validacion">3. Validación y conclusiones</a></li>
+            <li><a href="#bibliografia">4. Bibliografía</a></li>
+          </ul>
+        </details>
+      </nav>
 
-        <section class="topic">
-          <h3>Detección de código generado por IA</h3>
-          <p>Codequiry compara similitudes y estima si un fragmento pudo haberse generado con IA. Sus indicadores orientan la revisión y deben interpretarse junto con el contexto del ejercicio y la evidencia disponible.</p>
+      <article class="report" aria-label="Informe del taller">
+        <section class="report-section" aria-labelledby="marco-teorico">
+          <h2 id="marco-teorico">1. Marco teórico</h2>
+          <h3>1.1. Generación de código y autoría</h3>
+          <p>Los modelos de lenguaje pueden generar código a partir de instrucciones en lenguaje natural. En un proyecto, una sugerencia generada puede incorporarse, descartarse o modificarse. Por eso, la procedencia de un fragmento y la comprensión que demuestra su autor son aspectos distintos de la evaluación (<a href="#ref-suh">Suh et al., 2024</a>).</p>
+
+          <h3>1.2. Detección, similitud y falsos positivos</h3>
+          <p>La detección de generación con IA intenta clasificar el origen probable del código. El análisis de similitud busca coincidencias entre fragmentos. Una coincidencia puede deberse al código base de una tarea o a la implementación habitual de un algoritmo. En ambos análisis, la interpretación depende del contexto de la entrega (<a href="#ref-codequiry">Codequiry, s. f.</a>).</p>
+          <p>Un <strong>falso positivo</strong> ocurre cuando un detector marca como generado un fragmento escrito por una persona. Un <strong>falso negativo</strong> ocurre cuando clasifica como humano un fragmento generado. <a href="#ref-suh">Suh et al. (2024)</a> encontraron limitaciones al aplicar los detectores que evaluaron a distintos lenguajes, tareas y modelos generativos. En el ámbito académico, el resultado puede contrastarse con el historial del trabajo y con una explicación de las decisiones de implementación.</p>
+
+          <h3>1.3. Revisión de código y análisis estático</h3>
+          <p>La revisión de código examina el diseño, el comportamiento esperado, la complejidad y la cobertura de las pruebas. Un error funcional se identifica al comparar el comportamiento observado con un requisito. Una mala práctica, como la duplicación de lógica de negocio, puede dificultar el mantenimiento aunque el programa produzca el resultado esperado (<a href="#ref-google">Google, s. f.</a>).</p>
+          <p>El análisis estático aplica reglas al código sin ejecutar el programa. ESLint permite configurar reglas para JavaScript y SonarQube analiza el código mediante reglas que dependen del lenguaje y del perfil configurado. Las pruebas de software ejercitan comportamientos concretos y pueden aportar evidencia adicional al diagnóstico (<a href="#ref-eslint">ESLint, s. f.</a> y <a href="#ref-sonarsource">SonarSource, s. f.</a>).</p>
         </section>
 
-        <section class="topic">
-          <h3>Revisión asistida por Codex</h3>
-          <p>El taller propone un prompt para entender la estructura de un proyecto, buscar errores de lógica y problemas de calidad, y documentar los hallazgos con ubicación, evidencia, impacto y una corrección sugerida.</p>
+        <section class="report-section" aria-labelledby="desarrollo">
+          <h2 id="desarrollo">2. Desarrollo del taller</h2>
+          <h3>Objetivo y alcance</h3>
+          <p>El taller aborda tres preguntas sobre el código fuente: cómo reconocer indicios de generación mediante inteligencia artificial, cómo identificar errores y cómo detectar malas prácticas de programación. El trabajo describe una herramienta de detección y propone una metodología de revisión asistida por Codex. El material presenta el diseño de la revisión y sus criterios de validación.</p>
+
+          <h3>Indicios de generación mediante IA</h3>
+          <p>Codequiry ofrece dos análisis relacionados: la búsqueda de similitudes entre entregas y fuentes públicas, y la estimación de si un fragmento pudo haberse generado con IA. El reporte de similitud orienta la revisión hacia coincidencias concretas. El indicador de generación aporta una estimación que puede dar lugar a falsos positivos y falsos negativos (<a href="#ref-codequiry">Codequiry, s. f.</a>).</p>
+          <p class="callout">En una revisión académica, conviene examinar los fragmentos señalados y tener en cuenta el contexto del ejercicio, como el código base compartido o una solución habitual. El historial de cambios y la explicación del autor sobre sus decisiones ayudan a interpretar la evidencia antes de emitir una valoración.</p>
+
+          <h3>Metodología de revisión con Codex</h3>
+          <ol class="steps">
+            <li><strong>Comprender el proyecto.</strong> Revisar la estructura, los módulos y los flujos principales para entender el comportamiento esperado y delimitar el alcance. Registrar previamente en Git el estado del proyecto para contar con una referencia de los cambios.</li>
+            <li><strong>Buscar errores y malas prácticas.</strong> Examinar la lógica, las validaciones, las excepciones y los casos límite. Revisar también la separación de responsabilidades, la duplicación y la claridad del código, así como posibles problemas de rendimiento y seguridad.</li>
+            <li><strong>Validar cada observación.</strong> Ubicar el archivo y las líneas pertinentes, describir el escenario en el que aparece el problema y revisar si otro componente ya lo controla. Cuando corresponda, contrastar la observación con pruebas existentes, compilación o análisis estático.</li>
+          </ol>
+
+          <section class="example" aria-labelledby="ejemplo-promedio">
+            <p class="eyebrow">Ejemplo ilustrativo · JavaScript</p>
+            <h4 id="ejemplo-promedio">Revisar el promedio de una lista vacía</h4>
+            <p>El promedio recibe una lista de notas numéricas. Si la lista está vacía, la primera implementación divide cero entre cero y devuelve <code>NaN</code>.</p>
+            <figure class="code-sample">
+              <figcaption>Antes de la revisión</figcaption>
+              <pre tabindex="0"><code id="codigo-promedio-original"><span class="token-keyword">function</span> promedio(notas) {
+  <span class="token-keyword">const</span> suma = notas.reduce((total, nota) => total + nota, <span class="token-value">0</span>);
+  <span class="token-keyword">return</span> suma / notas.length;
+}
+
+promedio([]); <span class="token-comment">// NaN</span></code></pre>
+            </figure>
+            <p>La versión corregida usa <code>null</code> para representar la ausencia de un promedio. Las pruebas cubren la lista vacía y un cálculo con datos.</p>
+            <figure class="code-sample">
+              <figcaption>Corrección y pruebas en Node.js</figcaption>
+              <pre tabindex="0"><code id="codigo-promedio-corregido"><span class="token-keyword">import</span> assert <span class="token-keyword">from</span> <span class="token-value">"node:assert/strict"</span>;
+
+<span class="token-keyword">function</span> promedio(notas) {
+  <span class="token-keyword">if</span> (notas.length === <span class="token-value">0</span>) {
+    <span class="token-keyword">return</span> <span class="token-value">null</span>;
+  }
+
+  <span class="token-keyword">const</span> suma = notas.reduce((total, nota) => total + nota, <span class="token-value">0</span>);
+  <span class="token-keyword">return</span> suma / notas.length;
+}
+
+assert.equal(promedio([]), <span class="token-value">null</span>);
+assert.equal(promedio([<span class="token-value">12</span>, <span class="token-value">16</span>, <span class="token-value">20</span>]), <span class="token-value">16</span>);</code></pre>
+            </figure>
+          </section>
         </section>
 
-        <section class="topic">
-          <h3>Validación de hallazgos</h3>
-          <p>El análisis estático con ESLint o SonarQube y las pruebas existentes pueden ayudar a contrastar las observaciones. La revisión del contexto permite distinguir un error confirmado de un riesgo potencial o una oportunidad de mejora.</p>
+        <section class="report-section" aria-labelledby="validacion">
+          <h2 id="validacion">3. Validación y conclusiones</h2>
+          <h3>Cómo documentar los hallazgos</h3>
+          <p>El prompt del taller propone registrar la ubicación, la categoría, la evidencia, el impacto, la severidad, el nivel de confianza y una corrección sugerida para cada hallazgo. La severidad describe el impacto esperado y la confianza refleja cuánta evidencia sostiene el diagnóstico. Un error confirmado, un riesgo potencial y una oportunidad de mejora requieren valoraciones distintas (<a href="#ref-taller">Huamani Ruiz, 2026</a>).</p>
+          <p>El informe de una auditoría debe indicar qué se revisó, qué verificaciones se realizaron y qué quedó fuera del alcance. El prompt reserva las correcciones para una etapa posterior, tras la revisión del diagnóstico.</p>
+
+          <h3>Herramientas de apoyo</h3>
+          <p><strong>ESLint.</strong> ESLint revisa JavaScript mediante reglas configurables y puede señalar posibles errores y desviaciones de las prácticas definidas por el proyecto (<a href="#ref-eslint">ESLint, s. f.</a>).</p>
+          <p><strong>SonarQube.</strong> SonarQube permite automatizar parte de la revisión de código y consultar hallazgos sobre fiabilidad, seguridad y mantenibilidad según el lenguaje y las reglas aplicables (<a href="#ref-sonarsource">SonarSource, s. f.</a>).</p>
+          <p>Las alertas se pueden contrastar con el fragmento señalado y el comportamiento esperado del programa. El taller propone usar estas herramientas como complemento de la revisión y deja su ejecución sobre un proyecto para una etapa posterior.</p>
+
+          <section class="example" aria-labelledby="ejemplo-eslint">
+            <p class="eyebrow">Ejemplo ilustrativo · JavaScript</p>
+            <h4 id="ejemplo-eslint">Detectar una variable sin usar</h4>
+            <figure class="code-sample">
+              <figcaption>Una alerta de análisis estático</figcaption>
+              <pre tabindex="0"><code id="codigo-eslint"><span class="token-keyword">export function</span> calcularSubtotal(cantidad, precio) {
+  <span class="token-keyword">const</span> descuento = <span class="token-value">0.10</span>;
+  <span class="token-keyword">return</span> cantidad * precio;
+}</code></pre>
+            </figure>
+            <p>Con la regla <a href="https://eslint.org/docs/latest/rules/no-unused-vars"><code>no-unused-vars</code></a> activa, ESLint señala que <code>descuento</code> se declara y nunca se usa. Si el requisito es devolver el subtotal, se puede eliminar la variable. Si el requisito pide aplicar el descuento, hay que corregir el cálculo y añadir una prueba.</p>
+          </section>
+
+          <h3>Conclusiones</h3>
+          <p class="callout">Un indicador de generación con IA sirve para orientar una revisión académica. La evaluación de un posible error o una mala práctica requiere entender el contexto del código y relacionar cada observación con evidencia verificable. Codex y el análisis estático pueden ayudar a localizar problemas. La decisión sobre su impacto y prioridad corresponde a quien revisa el proyecto.</p>
+        </section>
+
+        <section class="report-section" aria-labelledby="bibliografia">
+          <h2 id="bibliografia">4. Bibliografía</h2>
+          <ul class="references">
+            <li id="ref-codequiry">Codequiry. (s. f.). <cite><a href="https://codequiry.com/help">Help Center</a></cite>.</li>
+            <li id="ref-eslint">ESLint. (s. f.). <cite><a href="https://eslint.org/docs/latest/use/core-concepts/">Core Concepts</a></cite>.</li>
+            <li id="ref-google">Google. (s. f.). <cite><a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html">What to look for in a code review</a></cite>. Google Engineering Practices.</li>
+            <li id="ref-taller">Huamani Ruiz, E. R. (2026). <cite><a href="./documentos/taller-original.pdf">Taller de Desarrollo Adaptativo de Software</a></cite>. [Trabajo de curso]. Universidad Nacional de Ingeniería.</li>
+            <li id="ref-sonarsource">SonarSource. (s. f.). <cite><a href="https://docs.sonarsource.com/sonarqube-server/2025.3/analyzing-source-code/analysis-overview">SonarQube Server analysis overview</a></cite>. SonarQube Server 2025.3.</li>
+            <li id="ref-suh">Suh, H., Tafreshipour, M., Li, J., Bhattiprolu, A., y Ahmed, I. (2024). <cite><a href="https://doi.org/10.48550/arXiv.2411.04299">An empirical study on automatically detecting AI-generated source code: How far are we?</a></cite> arXiv:2411.04299.</li>
+          </ul>
         </section>
       </article>
-
-      <aside id="descargas" class="downloads" aria-labelledby="titulo-descargas">
-        <h2 id="titulo-descargas">Descargas</h2>
-        <ul>
-          <li>
-            <a class="download" href="./documentos/informe-revision-de-codigo.pdf" download>
-              <span><strong>Informe en PDF</strong><small>Revisión de código con apoyo de IA</small></span>
-              <span class="download-arrow" aria-hidden="true">↓</span>
-            </a>
-          </li>
-          <li>
-            <a class="download" href="./documentos/taller-original.pdf" download>
-              <span><strong>Trabajo original en PDF</strong><small>Documento del taller</small></span>
-              <span class="download-arrow" aria-hidden="true">↓</span>
-            </a>
-          </li>
-        </ul>
-      </aside>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="shell">Facultad de Ingeniería Industrial y de Sistemas · UNI</div>
+    <div class="shell footer-inner">
+      <span>Facultad de Ingeniería Industrial y de Sistemas · UNI</span>
+      <a href="#indice">Volver al índice ↑</a>
+    </div>
   </footer>
 </body>
 </html>
