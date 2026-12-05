@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blog universitario de Emanuel Ruben Huamani Ruiz. Informe del taller de revisión de código del curso Desarrollo Adaptativo de Software (UNI).">
+  <title>Desarrollo Adaptativo de Software | Emanuel Huamani</title>
+  <link rel="icon" href="./assets/escudo-uni.png" type="image/png">
+  <link rel="stylesheet" href="./estilos.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="institution" href="./">
+        <img src="./assets/escudo-uni.png" alt="" width="36" height="45">
+        <span>Universidad Nacional<br>de Ingeniería</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#resumen">Resumen</a>
+        <a href="#descargas">Descargas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="shell hero-inner">
+        <div>
+          <p class="eyebrow">Blog universitario</p>
+          <h1 id="titulo">Desarrollo Adaptativo<br class="desktop-break"> de Software</h1>
+          <p class="hero-description">Taller de revisión de código con apoyo de inteligencia artificial.</p>
+        </div>
+        <dl class="author">
+          <div>
+            <dt>Estudiante</dt>
+            <dd class="author-name">Emanuel Ruben Huamani Ruiz</dd>
+          </div>
+          <div>
+            <dt>Código UNI</dt>
+            <dd class="student-code">20181195H</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="shell content-grid">
+      <article id="resumen" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen">Resumen del informe</h2>
+        <p class="intro">El taller explora cómo interpretar indicios de código generado por IA y cómo identificar errores y malas prácticas mediante una revisión documentada.</p>
+
+        <section class="topic">
+          <h3>Detección de código generado por IA</h3>
+          <p>Codequiry compara similitudes y estima si un fragmento pudo haberse generado con IA. Sus indicadores orientan la revisión y deben interpretarse junto con el contexto del ejercicio y la evidencia disponible.</p>
+        </section>
+
+        <section class="topic">
+          <h3>Revisión asistida por Codex</h3>
+          <p>El taller propone un prompt para entender la estructura de un proyecto, buscar errores de lógica y problemas de calidad, y documentar los hallazgos con ubicación, evidencia, impacto y una corrección sugerida.</p>
+        </section>
+
+        <section class="topic">
+          <h3>Validación de hallazgos</h3>
+          <p>El análisis estático con ESLint o SonarQube y las pruebas existentes pueden ayudar a contrastar las observaciones. La revisión del contexto permite distinguir un error confirmado de un riesgo potencial o una oportunidad de mejora.</p>
+        </section>
+      </article>
+
+      <aside id="descargas" class="downloads" aria-labelledby="titulo-descargas">
+        <h2 id="titulo-descargas">Descargas</h2>
+        <ul>
+          <li>
+            <a class="download" href="./documentos/informe-revision-de-codigo.pdf" download>
+              <span><strong>Informe en PDF</strong><small>Revisión de código con apoyo de IA</small></span>
+              <span class="download-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li>
+            <a class="download" href="./documentos/taller-original.pdf" download>
+              <span><strong>Trabajo original en PDF</strong><small>Documento del taller</small></span>
+              <span class="download-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">Facultad de Ingeniería Industrial y de Sistemas · UNI</div>
+  </footer>
+</body>
+</html>
